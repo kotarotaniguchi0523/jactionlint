@@ -56,7 +56,8 @@ archives:
         - LICENSE.txt
         - NOTICE.md
         - CONTRIBUTING.md
-        - docs
+        # docs/ also contains the VitePress app and its package.json.
+        - docs/*.md
         - man/jactionlint.1
     id: nix
     ids: [macos, linux, freebsd]

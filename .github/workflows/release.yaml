@@ -62,6 +62,14 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Used to push the Homebrew cask commit to the protected main branch (see .goreleaser.yaml)
           RELEASE_PLZ_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
+      - name: Check the documentation in each release archive
+        run: |
+          for archive in dist/jactionlint_*.tar.gz dist/jactionlint_*.zip; do
+            echo "Checking $archive"
+            # macOS tar reads both tar.gz and ZIP files.
+            diff -u <(printf '%s\n' docs/*.md | sort) \
+                    <(tar -tf "$archive" | awk '/^docs\// && !/\/$/' | sort)
+          done
       # Signing settles who built the binary; notarization is what Gatekeeper demands once an archive carries the
       # quarantine bit, which is to say whenever someone downloads it in a browser or installs the Homebrew cask.
       # Without a ticket it is blocked behind a "cannot be verified" dialog that only a deliberate override gets past.

@@ -101,7 +101,7 @@ Each release on [the releases page](https://github.com/jdx/jactionlint/releases)
 | Windows | `windows_amd64`, `windows_arm64`, `windows_386` | `zip` |
 | FreeBSD | `freebsd_amd64`, `freebsd_386` | `tar.gz` |
 
-A release also has `jactionlint_<version>_checksums.txt`, which [Verify the download](#verify-the-download) uses, and `packslip.sigstore.json`, which mise reads through its `packslip:` backend (see [mise](#mise)). An archive holds the `jactionlint` executable (`jactionlint.exe` on Windows), `README.md`, `LICENSE.txt`, `NOTICE.md`, `CONTRIBUTING.md`, the man page `man/jactionlint.1` and the `docs` directory with the Markdown sources of this site. The Linux and FreeBSD executables are statically linked: every executable is built with `CGO_ENABLED=0`, so none of them depends on the C library of the system.
+A release also has `jactionlint_<version>_checksums.txt`, which [Verify the download](#verify-the-download) uses, and `packslip.sigstore.json`, which mise reads through its `packslip:` backend (see [mise](#mise)). An archive holds the `jactionlint` executable (`jactionlint.exe` on Windows), `README.md`, `LICENSE.txt`, `NOTICE.md`, `CONTRIBUTING.md`, the man page `man/jactionlint.1` and the Markdown pages in `docs/*.md` for offline reading. The Linux and FreeBSD executables are statically linked: every executable is built with `CGO_ENABLED=0`, so none of them depends on the C library of the system.
 
 To install on Linux x86-64 with the [`gh` command](https://docs.github.com/en/github-cli/github-cli/about-github-cli), download the archive and the checksums file of the latest release. Without a tag, `gh release download` takes the latest release.
 

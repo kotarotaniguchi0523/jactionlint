@@ -620,7 +620,7 @@ This section is for maintainers. Releases are automated with [release-please](ht
 5. **The tag starts `release.yaml`.** Its `binaries` job runs on a macOS runner, in this order:
    1. Build the manual with `ronn --roff`.
    2. Import the Apple signing certificate and pick the signing identity.
-   3. Run GoReleaser. It builds the binaries for macOS, Linux, Windows and FreeBSD without cgo, signs the macOS binaries and archives them: tar.gz for macOS, Linux and FreeBSD, zip for Windows. Each archive holds `README.md`, `LICENSE.txt`, `NOTICE.md`, `CONTRIBUTING.md`, `docs` and `man/jactionlint.1`. GoReleaser attaches the archives and the checksum file to the draft and commits the updated Homebrew cask in `Casks` to `main`.
+   3. Run GoReleaser. It builds the binaries for macOS, Linux, Windows and FreeBSD without cgo, signs the macOS binaries and archives them: tar.gz for macOS, Linux and FreeBSD, zip for Windows. Each archive holds `README.md`, `LICENSE.txt`, `NOTICE.md`, `CONTRIBUTING.md`, the Markdown pages matching `docs/*.md` and `man/jactionlint.1`. GoReleaser attaches the archives and the checksum file to the draft and commits the updated Homebrew cask in `Casks` to `main`. The workflow then checks the list of documentation files in each archive.
    4. Notarize the macOS binaries. The job fails when Apple does not accept them.
    5. Sign a [packslip](https://packslip.dev) bundle of the archives, `packslip.sigstore.json`, and attach it to the draft.
    6. **Publish the release** with `gh release edit --draft=false`.
